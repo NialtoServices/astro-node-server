@@ -20,12 +20,16 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
-      - name: Verify the tag matches the package version
+      - name: Verify the tag matches the package version and the changelog
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
           PACKAGE_VERSION="v$(node -p "require('./package.json').version")"
           if [ "$GITHUB_REF_NAME" != "$PACKAGE_VERSION" ]; then
             echo "::error::Release tag $GITHUB_REF_NAME does not match package.json version $PACKAGE_VERSION"
+            exit 1
+          fi
+          if ! grep -q "^## \[${PACKAGE_VERSION#v}\] - " CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no section for ${PACKAGE_VERSION#v}"
             exit 1
           fi
       - run: pnpm install --frozen-lockfile
