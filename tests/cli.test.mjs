@@ -34,7 +34,8 @@ beforeEach(async () => {
 })
 
 afterEach(async () => {
-  if (childProcess && childProcess.exitCode === null) {
+  // A process a signal ended has a null exit code but a signal code, and has already exited.
+  if (childProcess && childProcess.exitCode === null && childProcess.signalCode === null) {
     const exited = new Promise((resolve) => childProcess.once('exit', resolve))
     childProcess.kill('SIGKILL')
     await exited

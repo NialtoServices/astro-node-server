@@ -44,17 +44,18 @@ try {
   process.exit(1)
 }
 
-const address = server.address()
-const host = address.family === 'IPv6' ? `[${address.address}]` : address.address
-console.log(
-  `Serving ${buildDirectory} on http://${host}:${address.port}${robotsTag ? ` (X-Robots-Tag: ${robotsTag})` : ''}`
-)
-
 // A container stop sends SIGTERM: requests already being answered finish, idle keep-alive connections close so they
-// don't hold the process open, and the process exits once the server has closed.
+// don't hold the process open, and the process exits once the server has closed. The handlers are in place before the
+// line below announces the server, since a signal that arrives before them kills the process outright.
 for (const signal of ['SIGTERM', 'SIGINT']) {
   process.once(signal, () => {
     server.close(() => process.exit(0))
     server.closeIdleConnections()
   })
 }
+
+const address = server.address()
+const host = address.family === 'IPv6' ? `[${address.address}]` : address.address
+console.log(
+  `Serving ${buildDirectory} on http://${host}:${address.port}${robotsTag ? ` (X-Robots-Tag: ${robotsTag})` : ''}`
+)
