@@ -1,0 +1,47 @@
+{
+  "name": "@nialto-services/astro-node-server",
+  "version": "0.0.0",
+  "description": "Serve an Astro site built with @astrojs/node, applying the Cloudflare-style _headers and _redirects files it was written for.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.30.2",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NialtoServices/astro-node-server.git"
+  },
+  "bin": {
+    "astro-node-server": "bin/astro-node-server.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "prepublishOnly": "pnpm format:check && pnpm test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "peerDependencies": {
+    "@astrojs/node": "^11.0.0"
+  },
+  "devDependencies": {
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "prettier": "^3.9.9",
+    "vitest": "^5.0.2"
+  }
+}
