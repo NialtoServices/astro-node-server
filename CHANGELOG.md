@@ -9,6 +9,8 @@ every Upgrading section from the oldest version skipped to the newest.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
 The first release: an Astro site built with `@astrojs/node` in standalone mode can keep the `_headers` and
 `_redirects` files it was written for on Cloudflare.
 
@@ -25,4 +27,5 @@ The first release: an Astro site built with `@astrojs/node` in standalone mode c
 - `startSiteServer` and `createSiteServer`, the command's server for use from code, and `RuleFileError`, which both
   throw for a rule they can't apply.
 
-[Unreleased]: https://github.com/NialtoServices/astro-node-server/commits/main
+[Unreleased]: https://github.com/NialtoServices/astro-node-server/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/NialtoServices/astro-node-server/tree/v0.1.0

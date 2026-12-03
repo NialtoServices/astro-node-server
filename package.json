@@ -1,6 +1,6 @@
 {
   "name": "@nialto-services/astro-node-server",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Serve an Astro site built with @astrojs/node, applying the Cloudflare-style _headers and _redirects files it was written for.",
   "license": "MIT",
   "type": "module",
